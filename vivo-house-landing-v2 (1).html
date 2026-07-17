@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vivo House — La tranquilidad de vender tu apartamento con verdaderos expertos</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:      #0b1120;
+    --navy-mid:  #151f35;
+    --navy-card: #1a2540;
+    --teal:      #6ec49f;
+    --teal-soft: #3da876;
+    --gold:      #c9a05c;
+    --mint:      #d4eddf;
+    --mint-deep: #b8deca;
+    --surface:   #f7f9fc;
+    --surface2:  #eef1f8;
+    --white:     #ffffff;
+    --muted:     #6b7a99;
+    --border:    #e4e9f2;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    background: var(--white);
+    color: var(--navy);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ─────────────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 56px; height: 68px;
+    background: rgba(11,17,32,0.96);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .logo {
+    color: var(--white); font-weight: 800; font-size: 1.25rem;
+    letter-spacing: -0.5px; display: flex; align-items: center; gap: 2px;
+  }
+  .logo-dot { color: var(--teal); }
+  nav a {
+    color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.875rem;
+    font-weight: 500; transition: color 0.2s; letter-spacing: 0.01em;
+  }
+  nav a:hover { color: var(--white); }
+  .nav-links { display: flex; gap: 40px; align-items: center; }
+  .nav-cta {
+    background: var(--teal) !important; color: var(--navy) !important;
+    padding: 9px 20px; border-radius: 8px; font-weight: 700 !important;
+    font-size: 0.85rem !important; letter-spacing: 0.01em;
+    transition: all 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--teal-soft) !important; transform: translateY(-1px); }
+
+  /* ── HERO ────────────────────────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    padding: 130px 56px 90px;
+  }
+  .hero-bg-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(110,196,159,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(110,196,159,0.035) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  .hero-glow {
+    position: absolute; top: -300px; right: -200px;
+    width: 800px; height: 800px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(110,196,159,0.10) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .hero-glow2 {
+    position: absolute; bottom: -200px; left: -100px;
+    width: 500px; height: 500px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,160,92,0.06) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 1140px; margin: 0 auto; position: relative; z-index: 2;
+    display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 72px; align-items: center;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(110,196,159,0.1); border: 1px solid rgba(110,196,159,0.22);
+    color: var(--teal); padding: 5px 14px; border-radius: 100px;
+    font-size: 0.73rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+  .hero-eyebrow::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--teal); animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(0.8)} }
+
+  h1 {
+    font-size: clamp(2.2rem, 4.2vw, 3.4rem);
+    font-weight: 800; line-height: 1.1;
+    color: var(--white); letter-spacing: -1.5px; margin-bottom: 24px;
+  }
+  h1 .accent { color: var(--teal); }
+  h1 .gold { color: var(--gold); }
+
+  .hero-sub {
+    font-size: 1.05rem; color: rgba(255,255,255,0.52);
+    max-width: 500px; margin-bottom: 44px; line-height: 1.75;
+    font-weight: 400;
+  }
+
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--teal); color: var(--navy);
+    padding: 15px 30px; border-radius: 10px; font-weight: 700;
+    font-size: 0.95rem; text-decoration: none; display: inline-flex;
+    align-items: center; gap: 8px;
+    transition: all 0.2s; font-family: 'Plus Jakarta Sans', sans-serif;
+    box-shadow: 0 4px 20px rgba(110,196,159,0.25);
+  }
+  .btn-primary:hover { background: var(--teal-soft); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(110,196,159,0.3); }
+  .btn-secondary {
+    border: 1.5px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.75);
+    padding: 15px 28px; border-radius: 10px; font-weight: 600;
+    font-size: 0.95rem; text-decoration: none; display: inline-block;
+    transition: all 0.2s; backdrop-filter: blur(4px);
+  }
+  .btn-secondary:hover { border-color: rgba(110,196,159,0.5); color: var(--teal); }
+
+  /* HERO CARD */
+  .hero-card {
+    background: rgba(255,255,255,0.035);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px; padding: 32px 28px;
+    backdrop-filter: blur(16px);
+    box-shadow: 0 24px 64px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.06);
+  }
+  .hero-card-title {
+    color: rgba(255,255,255,0.35); font-size: 0.7rem;
+    text-transform: uppercase; letter-spacing: 2px; margin-bottom: 24px;
+    font-weight: 700;
+  }
+  .stat-row { display: flex; flex-direction: column; gap: 0; }
+  .stat-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .stat-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .stat-item:first-child { padding-top: 0; }
+  .stat-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: rgba(110,196,159,0.1);
+    border: 1px solid rgba(110,196,159,0.15);
+    display: flex; align-items: center;
+    justify-content: center; font-size: 1.1rem; flex-shrink: 0;
+  }
+  .stat-label { color: rgba(255,255,255,0.42); font-size: 0.75rem; font-weight: 500; }
+  .stat-value { color: var(--white); font-weight: 700; font-size: 0.92rem; margin-top: 1px; }
+
+  /* ── SECTIONS ────────────────────────────────────────── */
+  section { padding: 100px 56px; }
+  .section-inner { max-width: 1140px; margin: 0 auto; }
+  .section-label {
+    color: var(--teal); font-size: 0.72rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 2.5px; margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .section-label::before {
+    content: ''; width: 20px; height: 2px;
+    background: var(--teal); border-radius: 1px;
+  }
+  .section-title {
+    font-size: clamp(1.7rem, 2.8vw, 2.6rem); font-weight: 800;
+    letter-spacing: -0.8px; line-height: 1.15; margin-bottom: 18px;
+  }
+  .section-subtitle {
+    color: var(--muted); font-size: 1rem; max-width: 540px;
+    line-height: 1.75; margin-bottom: 56px; font-weight: 400;
+  }
+
+  /* ── PAIN ────────────────────────────────────────────── */
+  .pain-section { background: var(--surface); }
+  .pain-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .pain-card {
+    background: var(--white); border-radius: 16px; padding: 28px;
+    border: 1px solid var(--border);
+    transition: box-shadow 0.25s, transform 0.25s, border-color 0.25s;
+    position: relative; overflow: hidden;
+  }
+  .pain-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 2px; background: linear-gradient(90deg, var(--teal), transparent);
+    opacity: 0; transition: opacity 0.25s;
+  }
+  .pain-card:hover { box-shadow: 0 12px 40px rgba(11,17,32,0.08); transform: translateY(-4px); border-color: rgba(110,196,159,0.3); }
+  .pain-card:hover::before { opacity: 1; }
+  .pain-icon { font-size: 1.8rem; margin-bottom: 14px; display: block; }
+  .pain-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 8px; color: var(--navy); line-height: 1.4; }
+  .pain-text { color: var(--muted); font-size: 0.875rem; line-height: 1.65; }
+
+  /* ── PROCESS ─────────────────────────────────────────── */
+  .process-section { background: var(--white); }
+  .process-steps { display: flex; flex-direction: column; }
+  .process-step {
+    display: grid; grid-template-columns: 72px 1fr;
+    gap: 28px; align-items: start;
+    padding: 36px 0;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.2s;
+  }
+  .process-step:last-child { border-bottom: none; }
+  .step-num {
+    width: 52px; height: 52px; border-radius: 14px;
+    background: var(--navy); color: var(--teal);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 1rem; flex-shrink: 0;
+    border: 1px solid rgba(110,196,159,0.2);
+    font-family: 'Inter', monospace;
+  }
+  .step-content h3 { font-weight: 700; font-size: 1.05rem; margin-bottom: 8px; letter-spacing: -0.2px; }
+  .step-content p { color: var(--muted); font-size: 0.9rem; line-height: 1.72; }
+  .step-tag {
+    display: inline-block; background: var(--mint); color: #1a6644;
+    font-size: 0.68rem; font-weight: 700; padding: 3px 10px; border-radius: 100px;
+    margin-top: 12px; text-transform: uppercase; letter-spacing: 0.8px;
+  }
+
+  /* ── SECTORS ─────────────────────────────────────────── */
+  .sectors-section { background: var(--navy); }
+  .sectors-section .section-label { color: var(--teal); }
+  .sectors-section .section-title { color: var(--white); }
+  .sectors-section .section-subtitle { color: rgba(255,255,255,0.45); }
+  .sectors-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .sector-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px; padding: 24px 20px;
+    display: flex; align-items: center; gap: 14px;
+    transition: all 0.22s; cursor: default;
+  }
+  .sector-card:hover {
+    background: rgba(110,196,159,0.07);
+    border-color: rgba(110,196,159,0.3);
+    transform: translateY(-2px);
+  }
+  .sector-icon {
+    width: 42px; height: 42px; border-radius: 10px;
+    background: rgba(110,196,159,0.1); border: 1px solid rgba(110,196,159,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; flex-shrink: 0;
+  }
+  .sector-name { color: var(--white); font-weight: 700; font-size: 0.92rem; margin-bottom: 2px; }
+  .sector-sub { color: rgba(255,255,255,0.38); font-size: 0.75rem; }
+
+  /* ── WHY ─────────────────────────────────────────────── */
+  .why-section { background: var(--surface); }
+  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .why-list { display: flex; flex-direction: column; gap: 20px; }
+  .why-item {
+    display: flex; gap: 14px; align-items: flex-start;
+    padding: 20px; border-radius: 12px;
+    border: 1px solid transparent;
+    transition: all 0.2s; background: var(--white);
+    box-shadow: 0 1px 4px rgba(11,17,32,0.04);
+  }
+  .why-item:hover { border-color: rgba(110,196,159,0.3); box-shadow: 0 4px 16px rgba(11,17,32,0.07); }
+  .why-check {
+    width: 26px; height: 26px; border-radius: 7px;
+    background: var(--mint); color: #1a6644;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.82rem; flex-shrink: 0; margin-top: 1px; font-weight: 700;
+  }
+  .why-item h4 { font-weight: 700; font-size: 0.9rem; margin-bottom: 3px; }
+  .why-item p { color: var(--muted); font-size: 0.845rem; line-height: 1.6; }
+  .why-visual {
+    background: var(--navy); border-radius: 20px; padding: 36px;
+    display: flex; flex-direction: column; gap: 18px;
+    box-shadow: 0 24px 56px rgba(11,17,32,0.18);
+  }
+  .metric-row { display: flex; justify-content: space-between; align-items: center; }
+  .metric-label { color: rgba(255,255,255,0.45); font-size: 0.8rem; font-weight: 500; }
+  .metric-value { color: var(--teal); font-weight: 800; font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+  .metric-bar-bg { height: 3px; background: rgba(255,255,255,0.07); border-radius: 2px; }
+  .metric-bar { height: 3px; background: linear-gradient(90deg, var(--teal), #3da876); border-radius: 2px; transition: width 1s ease; }
+
+  /* ── COMMISSION ──────────────────────────────────────── */
+  .commission-section { background: linear-gradient(135deg, #eaf6ef 0%, #d4eddf 100%); padding: 100px 56px; }
+  .commission-box {
+    background: var(--white); border-radius: 24px; padding: 56px 52px;
+    display: grid; grid-template-columns: 1fr 1.2fr; gap: 56px; align-items: start;
+    box-shadow: 0 8px 40px rgba(11,17,32,0.08);
+    border: 1px solid rgba(110,196,159,0.15);
+  }
+  .commission-left { border-right: 1px solid var(--border); padding-right: 48px; }
+  .commission-num {
+    font-size: 6rem; font-weight: 900; color: var(--navy);
+    letter-spacing: -4px; line-height: 0.9; margin: 16px 0 20px;
+    font-variant-numeric: tabular-nums;
+  }
+  .commission-num span { color: var(--teal); }
+  .commission-tag {
+    display: inline-block; background: var(--mint); color: #1a6644;
+    font-size: 0.72rem; font-weight: 700; padding: 4px 12px; border-radius: 100px;
+    letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 8px;
+  }
+  .commission-desc { color: var(--muted); font-size: 0.92rem; line-height: 1.72; }
+  .commission-includes { display: flex; flex-direction: column; gap: 13px; }
+  .commission-includes-title { font-weight: 700; font-size: 0.88rem; color: var(--navy); margin-bottom: 6px; }
+  .include-item { display: flex; gap: 12px; align-items: flex-start; }
+  .include-dot {
+    width: 20px; height: 20px; border-radius: 6px;
+    background: var(--mint); color: #1a6644;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem; flex-shrink: 0; margin-top: 1px; font-weight: 800;
+  }
+  .include-text { font-size: 0.875rem; color: var(--navy); font-weight: 500; line-height: 1.5; }
+
+  /* ── CTA ─────────────────────────────────────────────── */
+  .cta-section { background: var(--navy); padding: 100px 56px; }
+  .cta-section .section-title { color: var(--white); }
+  .cta-section .section-subtitle { margin: 0 auto 48px; color: rgba(255,255,255,0.45); }
+  .cta-inner { max-width: 1140px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+  .cta-left .section-label { justify-content: flex-start; }
+  .cta-left .section-title { color: var(--white); }
+  .cta-left p { color: rgba(255,255,255,0.45); font-size: 1rem; line-height: 1.75; max-width: 420px; }
+  .cta-trust { display: flex; flex-direction: column; gap: 12px; margin-top: 36px; }
+  .cta-trust-item { display: flex; gap: 10px; align-items: center; }
+  .cta-trust-icon { color: var(--teal); font-size: 0.9rem; }
+  .cta-trust-text { color: rgba(255,255,255,0.55); font-size: 0.875rem; }
+  .cta-form {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px; padding: 40px 36px;
+    display: flex; flex-direction: column; gap: 14px;
+    backdrop-filter: blur(12px);
+  }
+  .cta-form-title { color: var(--white); font-weight: 700; font-size: 1rem; margin-bottom: 4px; }
+  .cta-input {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    color: var(--white); padding: 14px 18px; border-radius: 10px;
+    font-size: 0.92rem; font-family: 'Plus Jakarta Sans', sans-serif;
+    outline: none; transition: border-color 0.2s, background 0.2s;
+  }
+  .cta-input::placeholder { color: rgba(255,255,255,0.28); }
+  .cta-input:focus { border-color: rgba(110,196,159,0.5); background: rgba(255,255,255,0.08); }
+  .cta-submit {
+    background: var(--teal); color: var(--navy);
+    padding: 16px; border-radius: 10px; font-weight: 800;
+    font-size: 0.98rem; border: none; cursor: pointer;
+    font-family: 'Plus Jakarta Sans', sans-serif; transition: all 0.2s;
+    box-shadow: 0 4px 16px rgba(110,196,159,0.3);
+  }
+  .cta-submit:hover { background: var(--teal-soft); transform: translateY(-1px); }
+  .cta-fine { color: rgba(255,255,255,0.25); font-size: 0.75rem; text-align: center; }
+
+  .success-msg {
+    background: rgba(110,196,159,0.1); border: 1px solid rgba(110,196,159,0.3);
+    color: var(--teal); border-radius: 10px; padding: 18px;
+    text-align: center; font-weight: 700; font-size: 0.9rem; display: none;
+  }
+
+  /* ── FOOTER ──────────────────────────────────────────── */
+  footer {
+    background: #060c18; padding: 36px 56px;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 16px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+  .footer-logo { color: var(--white); font-weight: 800; font-size: 1.05rem; }
+  .footer-logo span { color: var(--teal); }
+  footer p { color: rgba(255,255,255,0.25); font-size: 0.78rem; }
+
+  /* ── RESPONSIVE ──────────────────────────────────────── */
+  @media (max-width: 960px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    section { padding: 72px 24px; }
+    .commission-section { padding: 72px 24px; }
+    .cta-section { padding: 72px 24px; }
+    .hero { padding: 110px 24px 72px; }
+    .hero-inner { grid-template-columns: 1fr; gap: 44px; }
+    .pain-grid { grid-template-columns: 1fr 1fr; }
+    .sectors-grid { grid-template-columns: repeat(2, 1fr); }
+    .why-grid { grid-template-columns: 1fr; }
+    .commission-box { grid-template-columns: 1fr; padding: 36px 28px; gap: 36px; }
+    .commission-left { border-right: none; padding-right: 0; border-bottom: 1px solid var(--border); padding-bottom: 36px; }
+    .cta-inner { grid-template-columns: 1fr; gap: 40px; }
+    footer { padding: 32px 24px; flex-direction: column; text-align: center; }
+  }
+  @media (max-width: 560px) {
+    .pain-grid { grid-template-columns: 1fr; }
+    .sectors-grid { grid-template-columns: 1fr; }
+    h1 { font-size: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Vivo<span class="logo-dot">House</span></div>
+  <div class="nav-links">
+    <a href="#como-funciona">Cómo funciona</a>
+    <a href="#sectores">Sectores</a>
+    <a href="#por-que">Nosotros</a>
+    <a href="#contacto" class="nav-cta">Quiero vender</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow">Para propietarios en Bogotá</div>
+      <h1>La tranquilidad de vender tu apartamento con <span class="accent">verdaderos</span> <span class="gold">expertos</span></h1>
+      <p class="hero-sub">
+        No somos una inmobiliaria tradicional. Somos estrategas de decisiones. Analizamos tu inmueble, lo posicionamos bien y lo conectamos con compradores reales.
+      </p>
+      <div class="hero-actions">
+        <a href="#contacto" class="btn-primary">Quiero que vendan mi apartamento →</a>
+        <a href="#como-funciona" class="btn-secondary">¿Cómo funciona?</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-title">Lo que hacemos por tu propiedad</div>
+      <div class="stat-row">
+        <div class="stat-item">
+          <div class="stat-icon">📊</div>
+          <div>
+            <div class="stat-label">Valoración profesional</div>
+            <div class="stat-value">Precio adecuado y justo, no especulativo</div>
+          </div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon">🎯</div>
+          <div>
+            <div class="stat-label">Plan a medida</div>
+            <div class="stat-value">Estrategia comercial exclusiva para cada caso</div>
+          </div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon">🔍</div>
+          <div>
+            <div class="stat-label">Compradores calificados</div>
+            <div class="stat-value">Filtro financiero y jurídico del comprador</div>
+          </div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon">📝</div>
+          <div>
+            <div class="stat-label">De inicio a fin</div>
+            <div class="stat-value">Nos encargamos de todo el trámite hasta la entrega</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOLORES DEL PROPIETARIO -->
+<section class="pain-section">
+  <div class="section-inner">
+    <div class="section-label">¿Te identificas?</div>
+    <h2 class="section-title">Vender sin apoyo es más difícil de lo que parece</h2>
+    <p class="section-subtitle">Estas son las situaciones más comunes de los propietarios que llegan a nosotros.</p>
+    <div class="pain-grid">
+      <div class="pain-card">
+        <div class="pain-icon">⏳</div>
+        <div class="pain-title">"Llevo meses publicado y nada"</div>
+        <div class="pain-text">Publicar en portales sin estrategia de precio ni presentación produce visitas pero no ofertas reales.</div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">🤔</div>
+        <div class="pain-title">"No sé si mi precio está bien"</div>
+        <div class="pain-text">Poner el precio al ojo o basarse en lo que pide el vecino es el error más costoso al vender.</div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">📞</div>
+        <div class="pain-title">"Solo llaman curiosos que no compran"</div>
+        <div class="pain-text">Sin filtro financiero previo, se pierde tiempo con personas que no tienen capacidad real de compra.</div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">😰</div>
+        <div class="pain-title">"No entiendo el proceso legal"</div>
+        <div class="pain-text">Promesas de compraventa, estudio de títulos, escrituración. Todo esto puede paralizarte si vas solo.</div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">💰</div>
+        <div class="pain-title">"Temo bajar el precio y perder"</div>
+        <div class="pain-text">Sin datos del mercado actual, las decisiones de precio se vuelven emocionales y costosas.</div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">🏚️</div>
+        <div class="pain-title">"No sé cómo presentar el apartamento"</div>
+        <div class="pain-text">Fotos mal tomadas y descripciones genéricas alejan a los compradores antes de que visiten.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CÓMO FUNCIONA -->
+<section class="process-section" id="como-funciona">
+  <div class="section-inner">
+    <div class="section-label">El proceso</div>
+    <h2 class="section-title">Cómo gestionamos tu venta</h2>
+    <p class="section-subtitle">Un proceso claro, sin sorpresas. Tú nos confías el inmueble, nosotros nos encargamos de todo lo demás.</p>
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-num">01</div>
+        <div class="step-content">
+          <h3>Diagnóstico del inmueble</h3>
+          <p>Visitamos el apartamento, analizamos su estado, ubicación y características. Comparamos con el mercado actual en tu zona para establecer un precio real y competitivo.</p>
+          <span class="step-tag">Sin costo</span>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">02</div>
+        <div class="step-content">
+          <h3>Acuerdo de corretaje</h3>
+          <p>Firmamos un contrato de corretaje transparente donde quedan claros los términos, la comisión y los compromisos de ambas partes. Sin letras pequeñas.</p>
+          <span class="step-tag">Formalización</span>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">03</div>
+        <div class="step-content">
+          <h3>Preparación y publicación</h3>
+          <p>Documentamos el inmueble con fotografía estratégica y descripción profesional. Publicamos en portales (Metrocuadrado, Ciencuadras, Fincaraíz) y en redes sociales de Vivo House.</p>
+          <span class="step-tag">Marketing activo</span>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">04</div>
+        <div class="step-content">
+          <h3>Filtro y perfilación de compradores</h3>
+          <p>Analizamos la capacidad financiera de cada interesado antes de llevarlos a visita. Solo te presentamos compradores reales con posibilidad de cerrar.</p>
+          <span class="step-tag">Calidad sobre cantidad</span>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">05</div>
+        <div class="step-content">
+          <h3>Gestión del negocio hasta su cierre</h3>
+          <p>Realizamos todo el filtro necesario, gestionamos la promesa de compraventa y/o contratos adicionales según el tipo de negociación, y coordinamos cada paso hasta la escritura pública. Tú solo recibes las llaves del proceso finalizado.</p>
+          <span class="step-tag">Acompañamiento total</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTORES -->
+<section class="sectors-section" id="sectores">
+  <div class="section-inner">
+    <div class="section-label" style="color: var(--teal);">Cobertura activa</div>
+    <h2 class="section-title">Operamos en tu sector</h2>
+    <p class="section-subtitle">Conocemos el mercado de estas zonas en detalle. Sabemos qué se vende, a qué precio y en cuánto tiempo.</p>
+    <div class="sectors-grid">
+      <div class="sector-card">
+        <div class="sector-icon">🏙️</div>
+        <div><div class="sector-name">Castilla</div><div class="sector-sub">Alta demanda</div></div>
+      </div>
+      <div class="sector-card">
+        <div class="sector-icon">📍</div>
+        <div><div class="sector-name">Salitre</div><div class="sector-sub">Estratégico</div></div>
+      </div>
+      <div class="sector-card">
+        <div class="sector-icon">🌳</div>
+        <div><div class="sector-name">La Felicidad</div><div class="sector-sub">En expansión</div></div>
+      </div>
+      <div class="sector-card">
+        <div class="sector-icon">🏛️</div>
+        <div><div class="sector-name">Chicó</div><div class="sector-sub">Alta valorización</div></div>
+      </div>
+      <div class="sector-card">
+        <div class="sector-icon">🌆</div>
+        <div><div class="sector-name">Chapinero</div><div class="sector-sub">Zona premium</div></div>
+      </div>
+      <div class="sector-card">
+        <div class="sector-icon">🌟</div>
+        <div><div class="sector-name">Santa Bárbara</div><div class="sector-sub">Exclusivo</div></div>
+      </div>
+      <div class="sector-card">
+        <div class="sector-icon">🏡</div>
+        <div><div class="sector-name">Cabrera</div><div class="sector-sub">Residencial</div></div>
+      </div>
+      <div class="sector-card">
+        <div class="sector-icon">🏢</div>
+        <div><div class="sector-name">Mandalay</div><div class="sector-sub">Consolidado</div></div>
+      </div>
+      <div class="sector-card">
+        <div class="sector-icon">🏘️</div>
+        <div><div class="sector-name">Modelia</div><div class="sector-sub">Alta valorización</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- POR QUÉ VIVO HOUSE -->
+<section class="why-section" id="por-que">
+  <div class="section-inner">
+    <div class="why-grid">
+      <div>
+        <div class="section-label">Nuestra diferencia</div>
+        <h2 class="section-title">No somos corredores.<br>Somos estrategas.</h2>
+        <p class="section-subtitle">Mientras otros muestran apartamentos, nosotros guiamos decisiones. Eso cambia todo.</p>
+        <div class="why-list">
+          <div class="why-item">
+            <div class="why-check">✓</div>
+            <div>
+              <h4>Precio basado en datos reales</h4>
+              <p>No estimamos. Comparamos el mercado actual de tu zona y te decimos el precio correcto con argumentos.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-check">✓</div>
+            <div>
+              <h4>Solo compradores perfilados</h4>
+              <p>Cada visita es de alguien que puede comprar. Filtramos capacidad de crédito antes de mostrarte opciones.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-check">✓</div>
+            <div>
+              <h4>Acompañamiento hasta escritura</h4>
+              <p>No desaparecemos cuando hay oferta. Coordinamos todo el proceso jurídico y financiero contigo.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-check">✓</div>
+            <div>
+              <h4>Comunicación constante</h4>
+              <p>Te reportamos avances, visitas y retroalimentación de compradores. Siempre sabes qué está pasando.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="why-visual">
+        <div style="color:rgba(255,255,255,0.4); font-size:0.75rem; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:8px; font-weight:700;">Cómo lo hacemos</div>
+        <div class="metric-row">
+          <div class="metric-label">Análisis de precio</div>
+          <div class="metric-value">Día 1</div>
+        </div>
+        <div class="metric-bar-bg"><div class="metric-bar" style="width:100%"></div></div>
+        <div class="metric-row">
+          <div class="metric-label">Publicación activa</div>
+          <div class="metric-value">Semana 1</div>
+        </div>
+        <div class="metric-bar-bg"><div class="metric-bar" style="width:90%"></div></div>
+        <div class="metric-row">
+          <div class="metric-label">Primeras visitas</div>
+          <div class="metric-value">Semanas 2–3</div>
+        </div>
+        <div class="metric-bar-bg"><div class="metric-bar" style="width:75%"></div></div>
+        <div class="metric-row">
+          <div class="metric-label">Promesa de compraventa</div>
+          <div class="metric-value">Mes 1–3</div>
+        </div>
+        <div class="metric-bar-bg"><div class="metric-bar" style="width:60%"></div></div>
+        <div class="metric-row">
+          <div class="metric-label">Escrituración</div>
+          <div class="metric-value">Mes 3–5</div>
+        </div>
+        <div class="metric-bar-bg"><div class="metric-bar" style="width:45%"></div></div>
+        <div style="color:rgba(121,197,166,0.6); font-size:0.8rem; margin-top:12px; line-height:1.5;">
+          *Los tiempos varían según precio, sector y condiciones del mercado. Te damos proyecciones honestas, no promesas.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMISIÓN -->
+<section class="commission-section">
+  <div class="section-inner">
+    <div class="commission-box">
+      <div class="commission-left">
+        <div class="section-label" style="color:#1a6644;">Nuestra comisión</div>
+        <div class="commission-num">3<span>%</span></div>
+        <span class="commission-tag">Solo cobramos si vendemos</span>
+        <div class="commission-desc" style="margin-top:14px;">
+          Cobramos el 3% del valor de venta del inmueble, pagadero únicamente al momento de escriturar. Si no se concreta la venta, no hay comisión. Así de transparente.
+        </div>
+      </div>
+      <div>
+        <div class="commission-includes-title">¿Qué incluye la comisión?</div>
+        <div class="commission-includes">
+          <div class="include-item"><div class="include-dot">✓</div><div class="include-text">Análisis de precio con datos reales del mercado actual</div></div>
+          <div class="include-item"><div class="include-dot">✓</div><div class="include-text">Estrategia comercial exclusiva basada en tu propiedad</div></div>
+          <div class="include-item"><div class="include-dot">✓</div><div class="include-text">Fotografía y descripción profesional del inmueble</div></div>
+          <div class="include-item"><div class="include-dot">✓</div><div class="include-text">Publicación en portales especializados y redes sociales</div></div>
+          <div class="include-item"><div class="include-dot">✓</div><div class="include-text">Filtro financiero y jurídico de cada comprador</div></div>
+          <div class="include-item"><div class="include-dot">✓</div><div class="include-text">Coordinación de visitas y acompañamiento en negociación</div></div>
+          <div class="include-item"><div class="include-dot">✓</div><div class="include-text">Gestión de promesa, contratos y trámite hasta escritura</div></div>
+          <div class="include-item"><div class="include-dot">✓</div><div class="include-text">Comunicación y reportes permanentes durante el proceso</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-section" id="contacto">
+  <div class="cta-inner">
+    <div class="cta-left">
+      <div class="section-label">Empieza hoy</div>
+      <h2 class="section-title">¿Listo para vender<br>con <span style="color:var(--teal)">estrategia</span>?</h2>
+      <p>Déjanos tus datos y te contactamos en menos de 24 horas para agendar el diagnóstico gratuito de tu inmueble. Sin compromiso.</p>
+      <div class="cta-trust">
+        <div class="cta-trust-item">
+          <span class="cta-trust-icon">✓</span>
+          <span class="cta-trust-text">Diagnóstico gratuito sin ningún compromiso</span>
+        </div>
+        <div class="cta-trust-item">
+          <span class="cta-trust-icon">✓</span>
+          <span class="cta-trust-text">Solo cobramos comisión si vendemos tu inmueble</span>
+        </div>
+        <div class="cta-trust-item">
+          <span class="cta-trust-icon">✓</span>
+          <span class="cta-trust-text">Respuesta en menos de 24 horas hábiles</span>
+        </div>
+        <div class="cta-trust-item">
+          <span class="cta-trust-icon">✓</span>
+          <span class="cta-trust-text">Acompañamiento completo hasta la escritura</span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="cta-form">
+        <div class="cta-form-title">Solicita tu diagnóstico gratuito</div>
+        <input class="cta-input" type="text" id="name" placeholder="Tu nombre completo" />
+        <input class="cta-input" type="tel" id="phone" placeholder="WhatsApp o celular" />
+        <input class="cta-input" type="text" id="barrio" placeholder="Sector o barrio del apartamento" />
+        <input class="cta-input" type="text" id="valor" placeholder="Valor estimado del inmueble (opcional)" />
+        <button class="cta-submit" onclick="submitForm()">Solicitar diagnóstico gratuito →</button>
+        <div class="success-msg" id="success">✅ ¡Recibimos tu solicitud! Te contactamos en menos de 24 horas.</div>
+        <div class="cta-fine">Sin compromiso. El diagnóstico es completamente gratuito.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Vivo<span class="logo-dot">House</span></div>
+  <p>Bogotá, Colombia · Corretaje Inmobiliario · @vivohouse.co</p>
+  <p>© 2025 Vivo House. Todos los derechos reservados.</p>
+</footer>
+
+<script>
+function submitForm() {
+  const name = document.getElementById('name').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  if (!name || !phone) {
+    alert('Por favor ingresa tu nombre y celular para continuar.');
+    return;
+  }
+  document.getElementById('success').style.display = 'block';
+  document.querySelector('.cta-submit').style.display = 'none';
+  // En producción, aquí iría el envío al CRM o WhatsApp Business
+  const msg = encodeURIComponent(`Hola Vivo House, quiero información para vender mi apartamento. Mi nombre es ${name}.`);
+  setTimeout(() => {
+    window.open(`https://wa.me/57TUNUMERO?text=${msg}`, '_blank');
+  }, 1200);
+}
+</script>
+</body>
+</html>
